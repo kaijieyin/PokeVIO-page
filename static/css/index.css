@@ -1,0 +1,842 @@
+/* PokeVIO project page.
+   Layout follows the Academic Project Page Template (Bulma + Nerfies-style hero);
+   everything prefixed with .pv- is specific to this page. */
+
+:root {
+  --pv-ink: #1f2328;          /* primary text on white */
+  --pv-ink-2: #52514e;        /* secondary text */
+  --pv-muted: #6b6a65;        /* fine print, labels (AA on white and on the gray sections) */
+  --pv-blue: #2a78d6;         /* chart marks / emphasis fill */
+  --pv-blue-ink: #256abf;     /* links and the project name (AA on white) */
+  --pv-blue-tint: #eef4fc;    /* highlighted table rows */
+  --pv-context: #c3c2b7;      /* de-emphasized chart marks, baselines */
+  --pv-critical: #d03b3b;     /* failure marker */
+  --pv-hairline: rgba(11, 11, 11, 0.10);
+  --pv-radius: 10px;
+  --pv-sans: 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --pv-display: 'Google Sans', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  font-family: var(--pv-sans);
+}
+
+a {
+  color: var(--pv-blue-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--pv-blue);
+  outline-offset: 2px;
+}
+
+
+/* ---------- Title block (same structure as the template) ---------- */
+
+.publication-title {
+  font-family: var(--pv-display);
+  line-height: 1.2 !important;
+  text-wrap: balance;
+}
+
+.pv-name {
+  color: var(--pv-blue-ink);
+}
+
+.publication-authors {
+  font-family: var(--pv-display);
+}
+
+.publication-authors a {
+  color: var(--pv-blue-ink) !important;
+}
+
+.publication-authors a:hover {
+  text-decoration: underline;
+}
+
+.author-block {
+  display: inline-block;
+}
+
+.pv-affiliations {
+  margin-top: 0.5rem;
+}
+
+.pv-affiliations .author-block {
+  margin: 0 0.6em;
+}
+
+.eql-cntrb {
+  font-size: smaller;
+}
+
+.link-block .button {
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+/* Gray, inactive button (e.g. "Code" before the repository is public). */
+.button.pv-button-off,
+.button.pv-button-off:hover,
+.button.pv-button-off:focus {
+  background-color: #8e8e8e;
+  border-color: transparent;
+  color: #fff;
+  cursor: default;
+  box-shadow: none;
+}
+
+.title {
+  font-family: var(--pv-display);
+}
+
+.section > .container > .title.is-3 {
+  margin-bottom: 2rem;
+}
+
+/* Bulma centers a .container inside a (flex) .hero with auto margins, which makes it shrink-to-fit:
+   a wide table would then push the whole section past the viewport on small screens. */
+.hero > .container {
+  width: 100%;
+}
+
+
+/* ---------- Teaser ---------- */
+
+.teaser {
+  font-family: var(--pv-display);
+}
+
+.teaser .hero-body {
+  padding-top: 2.5rem;
+  padding-bottom: 3rem;
+}
+
+.teaser .subtitle {
+  font-size: 1.05rem;
+  line-height: 1.55;
+  margin-top: 1.25rem;
+  color: var(--pv-ink-2);
+}
+
+
+/* ---------- Headline stat tiles ---------- */
+
+.pv-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.pv-stat {
+  border: 1px solid var(--pv-hairline);
+  border-radius: var(--pv-radius);
+  padding: 0.9rem 1rem 1rem;
+  background: #fff;
+}
+
+.pv-stat-label {
+  font-size: 0.78rem;
+  line-height: 1.3;
+  color: var(--pv-ink-2);
+}
+
+.pv-stat-value {
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--pv-ink);
+  margin: 0.2rem 0 0.15rem;
+  white-space: nowrap;
+}
+
+.pv-stat-note {
+  font-family: var(--pv-sans);
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--pv-muted);
+}
+
+
+/* ---------- Shared text blocks ---------- */
+
+.pv-lead {
+  max-width: 47rem;
+  margin: 0 auto 2rem;
+  font-size: 1.05rem;
+}
+
+.pv-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pv-muted);
+  margin-bottom: 0.4rem;
+}
+
+.pv-result {
+  border-left: 3px solid var(--pv-blue);
+  padding-left: 0.9rem;
+  color: var(--pv-ink);
+}
+
+
+/* ---------- Figures ---------- */
+
+.pv-zoom {
+  display: block;
+  cursor: zoom-in;
+  border-radius: 8px;
+  line-height: 0;
+}
+
+.pv-zoom img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+/* Video block (same footprint as a figure). */
+.pv-media {
+  border-radius: 8px;
+  line-height: 0;
+}
+
+.pv-media video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  background: #000;
+}
+
+/* On gray sections the white-background figures (and videos) sit on a white card. */
+.hero.is-light .pv-zoom,
+.hero.is-light .pv-media {
+  background: #fff;
+  border: 1px solid var(--pv-hairline);
+  border-radius: var(--pv-radius);
+  padding: 0.9rem;
+}
+
+.pv-figure-wide {
+  margin: 0 0 2rem;
+}
+
+.pv-figure figcaption {
+  max-width: 50rem;
+  margin: 0.9rem auto 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--pv-ink-2);
+}
+
+.pv-card {
+  height: 100%;
+  background: #fff;
+  border: 1px solid var(--pv-hairline);
+  border-radius: var(--pv-radius);
+  padding: 1.5rem;
+}
+
+.pv-card .title {
+  margin-bottom: 1rem;
+}
+
+.pv-card .pv-zoom {
+  margin-bottom: 1.1rem;
+}
+
+/* Keep the two motivation figures the same height so the text lines up. */
+#motivation .pv-zoom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 21rem;
+}
+
+#motivation .pv-zoom img {
+  width: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+/* Real-world deployment: figure and video side by side, in cards of equal height. */
+.pv-deploy {
+  margin-bottom: 1.25rem;
+}
+
+.pv-deploy .pv-zoom,
+.pv-deploy .pv-media {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.pv-feature {
+  margin-top: 3rem;
+}
+
+.pv-feature .title {
+  margin-bottom: 0.9rem;
+}
+
+@media screen and (min-width: 769px) {
+  .pv-feature-reverse {
+    flex-direction: row-reverse;
+  }
+}
+
+
+/* ---------- Two-stage training diagram ---------- */
+
+.pv-stages {
+  list-style: none;
+  margin: 0;
+  display: grid;
+  gap: 1.75rem;
+}
+
+.pv-stages li {
+  position: relative;
+  display: grid;
+  gap: 0.3rem;
+  background: #fff;
+  border: 1px solid var(--pv-hairline);
+  border-radius: var(--pv-radius);
+  padding: 1rem 1.15rem 1.1rem;
+}
+
+.pv-stages li + li::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -1.75rem;
+  height: 1.75rem;
+  border-left: 2px solid var(--pv-context);
+}
+
+.pv-stage-tag {
+  justify-self: start;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  background: #363636;
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+}
+
+.pv-stage-title {
+  font-family: var(--pv-display);
+  font-weight: 700;
+  color: var(--pv-ink);
+}
+
+.pv-stage-loss {
+  font-size: 1.05rem;
+  color: var(--pv-ink);
+}
+
+
+/* ---------- Benchmark tabs ---------- */
+
+.pv-tabs {
+  font-family: var(--pv-display);
+}
+
+.pv-tabs.tabs.is-toggle a {
+  border-color: #dbdbdb;
+  color: var(--pv-ink);
+}
+
+.pv-tabs.tabs.is-toggle a:hover {
+  background-color: #f5f5f5;
+  border-color: #b5b5b5;
+}
+
+.pv-tabs.tabs.is-toggle li.is-active a {
+  background-color: #363636;
+  border-color: #363636;
+  color: #fff;
+}
+
+.pv-tabs.tabs.is-toggle a:focus-visible {
+  outline-offset: -2px;
+  z-index: 2;
+}
+
+/* Without JavaScript every panel stays visible, one after another. */
+.pv-panel {
+  margin-bottom: 2.5rem;
+}
+
+.pv-js .pv-panel {
+  display: none;
+  margin-bottom: 0;
+}
+
+.pv-js .pv-panel.is-active {
+  display: block;
+}
+
+.pv-takeaway {
+  max-width: 50rem;
+  margin: 0 auto 1.25rem;
+}
+
+
+/* ---------- Tables ---------- */
+
+/* Makes the scroller the containing block of the screen-reader-only labels inside table cells;
+   otherwise those absolutely positioned labels escape it and widen the page on small screens. */
+.table-container {
+  position: relative;
+}
+
+/* Set by index.js while a table has more columns to the right. */
+.table-container.is-scrollable {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.25rem), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 2.25rem), transparent);
+}
+
+.pv-table {
+  width: 100%;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--pv-ink);
+  background: transparent;
+}
+
+/* The .table.pv-table prefix outranks Bulma's "table td:not([align]) { text-align: inherit }" reset. */
+.table.pv-table td,
+.table.pv-table thead th {
+  text-align: right;
+}
+
+.pv-table thead th {
+  font-weight: 600;
+  color: var(--pv-ink-2);
+  vertical-align: bottom;
+  border-bottom-width: 1px;
+  line-height: 1.25;
+}
+
+.table.pv-table thead tr:first-child th:first-child,
+.table.pv-table tbody th {
+  text-align: left;
+}
+
+.pv-table tbody th {
+  font-weight: 400;
+  color: var(--pv-ink);
+}
+
+.table.pv-table .pv-sensor,
+.table.pv-table thead th.pv-colgroup {
+  text-align: center;
+}
+
+.pv-table thead th.pv-colgroup {
+  border-bottom: 1px solid #dbdbdb;
+}
+
+.pv-table .pv-sensor {
+  color: var(--pv-ink-2);
+}
+
+/* The method column stays in view while a wide table scrolls sideways. */
+.pv-table thead tr:first-child th:first-child,
+.pv-table tbody th[scope="row"] {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: #fff;
+}
+
+.pv-table tr.pv-group th {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--pv-muted);
+  background: #fafafa;
+  padding-top: 0.55rem;
+  padding-bottom: 0.3rem;
+}
+
+.pv-table tr.pv-ours th[scope="row"] {
+  font-weight: 600;
+}
+
+/* "tbody tr" keeps this at least as specific as the sticky first-column rule above. */
+.pv-table tbody tr.pv-pokevio > * {
+  background: var(--pv-blue-tint);
+  font-weight: 700;
+}
+
+.pv-table.is-hoverable tbody tr:not(.pv-group):hover > * {
+  background: #f5f5f5;
+}
+
+.pv-table.is-hoverable tbody tr.pv-pokevio:hover > * {
+  background: #e2edfb;
+}
+
+.pv-fail {
+  color: var(--pv-critical);
+  font-weight: 700;
+}
+
+.pv-na {
+  color: var(--pv-muted);
+}
+
+.pv-table-dense {
+  font-size: 0.8rem;
+}
+
+.pv-table-dense td,
+.pv-table-dense th {
+  padding-left: 0.4em;
+  padding-right: 0.4em;
+}
+
+.pv-table-small {
+  font-size: 0.84rem;
+}
+
+.pv-table-notes {
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--pv-ink-2);
+  margin-top: 1rem;
+}
+
+
+/* ---------- Jetson chart (three small bar charts, one scale each) ---------- */
+
+.pv-chart {
+  border: 1px solid var(--pv-hairline);
+  border-radius: var(--pv-radius);
+  background: #fff;
+  padding: 1.4rem 1.5rem 1.1rem;
+  margin: 0;
+}
+
+.pv-chart-title {
+  font-family: var(--pv-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--pv-ink);
+  margin-bottom: 1.25rem;
+}
+
+.pv-chart-title span {
+  margin-left: 0.4rem;
+  font-family: var(--pv-sans);
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--pv-muted);
+}
+
+.pv-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.pv-chart-panel h4 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--pv-ink);
+  margin-bottom: 0.65rem;
+}
+
+.pv-chart-panel h4 span {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--pv-muted);
+}
+
+.pv-bars {
+  --name-w: 6.7rem;   /* row-label column */
+  --val-w: 3.1rem;    /* room kept free for the value at the bar tip */
+  position: relative;
+  padding-bottom: 1.3rem;
+}
+
+.pv-bar-row {
+  display: grid;
+  grid-template-columns: var(--name-w) minmax(0, 1fr);
+  align-items: center;
+  height: 28px;
+  font-size: 0.8rem;
+  border-radius: 4px;
+  cursor: default;
+  position: relative;   /* rows (bars and value labels) sit above the threshold line */
+  z-index: 1;
+}
+
+.pv-bar-name {
+  color: var(--pv-ink-2);
+  white-space: nowrap;
+  padding-left: 0.3rem;
+}
+
+.pv-bar-track {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  border-left: 1px solid var(--pv-context);   /* shared baseline */
+}
+
+.pv-bar {
+  height: 14px;
+  width: calc((100% - var(--val-w)) * var(--v));
+  min-width: 2px;
+  background: var(--pv-context);
+  border-radius: 0 4px 4px 0;                 /* rounded data end, square at the baseline */
+}
+
+.pv-bar-row:hover .pv-bar,
+.pv-bar-row:focus-visible .pv-bar {
+  filter: brightness(0.92);
+}
+
+.pv-bar-value {
+  margin-left: calc(0.4rem - 3px);
+  padding: 0 3px;
+  border-radius: 2px;
+  background: #fff;                           /* halo: the threshold line passes behind the label */
+  color: var(--pv-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.pv-bar-row.is-focus .pv-bar {
+  background: var(--pv-blue);
+}
+
+.pv-bar-row.is-focus .pv-bar-name,
+.pv-bar-row.is-focus .pv-bar-value {
+  color: var(--pv-ink);
+  font-weight: 700;
+}
+
+.pv-threshold {
+  position: absolute;
+  top: -2px;
+  bottom: 1.3rem;
+  left: calc(var(--name-w) + (100% - var(--name-w) - var(--val-w)) * var(--v));
+  border-left: 1px dashed var(--pv-ink-2);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pv-threshold span {
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 0;
+  transform: translateX(-50%);
+  font-size: 0.7rem;
+  line-height: 1;
+  color: var(--pv-ink-2);
+  white-space: nowrap;
+}
+
+.pv-chart-note {
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--pv-ink-2);
+  margin-top: 0.75rem;
+}
+
+.pv-table-view {
+  margin-top: 0.75rem;
+}
+
+.pv-table-view summary {
+  display: inline-block;
+  cursor: pointer;
+  font-size: 0.8rem;
+  color: var(--pv-blue-ink);
+}
+
+.pv-table-view summary:hover {
+  text-decoration: underline;
+}
+
+.pv-table-view .table-container {
+  margin-top: 0.6rem;
+  max-width: 30rem;
+}
+
+.pv-tooltip {
+  position: fixed;
+  z-index: 60;
+  max-width: 17rem;
+  padding: 0.5rem 0.7rem 0.55rem;
+  background: #fff;
+  border: 1px solid var(--pv-hairline);
+  border-radius: 8px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--pv-ink-2);
+  pointer-events: none;
+}
+
+.pv-tip-value {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--pv-ink);
+}
+
+.pv-tip-name {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.pv-tip-key {
+  width: 12px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--pv-context);
+}
+
+.pv-tip-key.is-focus {
+  background: var(--pv-blue);
+}
+
+
+/* ---------- Figure lightbox ---------- */
+
+.pv-lightbox {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: 96vw;
+  max-height: 96vh;
+  overflow: visible;
+}
+
+.pv-lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.82);
+}
+
+.pv-lightbox img {
+  display: block;
+  max-width: 96vw;
+  max-height: 92vh;
+  width: auto;
+  height: auto;
+  background: #fff;
+  border-radius: 8px;
+  padding: 0.75rem;
+  cursor: zoom-out;
+}
+
+.pv-lightbox-close {
+  position: fixed;
+  top: 0.75rem;
+  right: 1rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pv-lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+
+/* ---------- BibTeX ---------- */
+
+#BibTeX pre {
+  border-radius: 8px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+
+/* ---------- Small screens ---------- */
+
+@media screen and (max-width: 900px) {
+  .pv-chart-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .pv-bars {
+    --name-w: 7.2rem;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .publication-title {
+    font-size: 1.9rem !important;
+  }
+
+  .pv-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pv-stat-value {
+    font-size: 1.35rem;
+  }
+
+  .pv-affiliations .author-block {
+    display: block;
+    margin: 0;
+  }
+
+  #motivation .pv-zoom {
+    height: auto;
+  }
+
+  .pv-feature {
+    margin-top: 2.5rem;
+  }
+
+  .pv-chart {
+    padding: 1.1rem 1rem 0.9rem;
+  }
+
+  /* Let row labels wrap so the number columns of the small tables stay on screen. */
+  .pv-table-small tbody th[scope="row"] {
+    white-space: normal;
+    min-width: 6.5rem;
+  }
+
+  .pv-chart-title span {
+    display: block;
+    margin-left: 0;
+  }
+}
+
+@media screen and (max-width: 420px) {
+  .pv-stat-value {
+    font-size: 1.2rem;
+  }
+}

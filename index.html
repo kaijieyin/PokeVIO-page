@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+
+  <title>PokeVIO: 1-bit Deep Patch-based Fully Differentiable Visual-Inertial Odometry</title>
+  <meta name="description" content="PokeVIO is the first monocular visual-inertial odometry framework with a 1-bit visual front-end. It matches the accuracy of real-valued learning-based VIO while running at 16 Hz on an NVIDIA Jetson Orin, 4.0x faster than its real-valued counterpart with 4.5x lower energy per frame.">
+  <meta name="keywords" content="PokeVIO, visual-inertial odometry, VIO, SLAM, binary neural networks, 1-bit networks, model compression, DPVO, differentiable bundle adjustment, sensor fusion, robotics, edge deployment, Jetson Orin">
+  <meta name="author" content="Kaijie Yin, Yuantai Zhang, Xingxing Zuo">
+
+  <!-- Social media banners. After deployment, replace the og:image / twitter:image paths with absolute URLs
+       (https://<your-domain>/static/images/banner.png) and add <meta property="og:url" content="https://<your-domain>/">. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PokeVIO: 1-bit Deep Patch-based Fully Differentiable Visual-Inertial Odometry">
+  <meta property="og:description" content="The first monocular VIO framework with a 1-bit visual front-end: 16 Hz on an NVIDIA Jetson Orin, 4.0x faster and 4.5x more energy-efficient than its real-valued counterpart.">
+  <meta property="og:image" content="static/images/banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PokeVIO: 1-bit Deep Patch-based Fully Differentiable Visual-Inertial Odometry">
+  <meta name="twitter:description" content="The first monocular VIO framework with a 1-bit visual front-end: 16 Hz on an NVIDIA Jetson Orin, 4.0x faster and 4.5x more energy-efficient than its real-valued counterpart.">
+  <meta name="twitter:image" content="static/images/banner.png">
+
+  <!-- Google Scholar -->
+  <meta name="citation_title" content="PokeVIO: 1-bit Deep Patch-based Fully Differentiable Visual-Inertial Odometry">
+  <meta name="citation_author" content="Yin, Kaijie">
+  <meta name="citation_author" content="Zhang, Yuantai">
+  <meta name="citation_author" content="Zuo, Xingxing">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_arxiv_id" content="2612.12970">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.12970">
+
+  <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans:400,500,700|Noto+Sans:400,400i,600,700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <!-- Marks the page as script-enabled before first paint, so only the active benchmark tab is shown. -->
+  <script>document.documentElement.classList.add('pv-js');</script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+</head>
+<body>
+
+<main>
+
+  <!-- ============================== Title, authors, links ============================== -->
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title"><span class="pv-name">PokeVIO</span>: 1-bit Deep Patch-based Fully Differentiable Visual-Inertial Odometry</h1>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><a href="https://kaijieyin.github.io/" target="_blank" rel="noopener">Kaijie Yin</a><sup>1,2</sup>,</span>
+              <span class="author-block"><a href="https://yuantai-z.github.io/" target="_blank" rel="noopener">Yuantai Zhang</a><sup>2</sup>,</span>
+              <span class="author-block"><a href="https://xingxingzuo.github.io/" target="_blank" rel="noopener">Xingxing Zuo</a><sup>2,*</sup></span>
+            </div>
+
+            <div class="is-size-6 publication-authors pv-affiliations">
+              <span class="author-block"><sup>1</sup>The University of Tokyo</span>
+              <span class="author-block"><sup>2</sup>Mohamed bin Zayed University of Artificial Intelligence (MBZUAI)</span>
+              <span class="eql-cntrb"><small><br><sup>*</sup>Corresponding author</small></span>
+            </div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <!-- arXiv abstract -->
+                <span class="link-block">
+                  <a href="https://arxiv.org/abs/2612.12970" target="_blank" rel="noopener"
+                     class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="ai ai-arxiv"></i></span>
+                    <span>arXiv</span>
+                  </a>
+                </span>
+
+                <!-- Code: gray placeholder while the repository is not public.
+                     To activate it, replace the inner <span class="button ..."> ... </span> with
+                     <a href="https://github.com/USER/REPO" target="_blank" rel="noopener"
+                        class="external-link button is-normal is-rounded is-dark"> ... </a> (same icon and label). -->
+                <span class="link-block">
+                  <span class="button is-normal is-rounded pv-button-off" aria-disabled="true">
+                    <span class="icon"><i class="fab fa-github"></i></span>
+                    <span>Code</span>
+                  </span>
+                </span>
+
+                <!-- Video: uncomment and set the video URL.
+                <span class="link-block">
+                  <a href="https://youtu.be/VIDEO_ID" target="_blank" rel="noopener"
+                     class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fab fa-youtube"></i></span>
+                    <span>Video</span>
+                  </a>
+                </span>
+                -->
+
+                <!-- BibTeX -->
+                <span class="link-block">
+                  <a href="#BibTeX" class="button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-quote-right"></i></span>
+                    <span>BibTeX</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================== TL;DR ============================== -->
+  <section class="section hero is-light" id="tldr">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">TL;DR</h2>
+          <div class="content has-text-justified">
+            <p>
+              PokeVIO is the <strong>first</strong> monocular visual-inertial odometry (VIO) framework with a <strong>1-bit visual front-end</strong>. Naively binarizing a learned VIO breaks it in two ways: it <strong>degrades the visual features</strong>, and it <strong>weakens the visual constraints</strong> that hold the metric scale in bundle adjustment, which leads to scale drift or even collapse. PokeVIO fixes both with a hierarchical binary residual block (<strong>PokeHRB</strong>) and a lightweight <strong>confidence calibration head</strong>, trained in two stages with a real-valued teacher that is used only during training. It reaches accuracy comparable to real-valued learning-based VIO at <strong>16&nbsp;Hz on an NVIDIA Jetson Orin</strong>, <strong>4.0&times; faster</strong> than its real-valued counterpart with <strong>4.5&times; lower energy</strong> per frame.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================== Teaser ============================== -->
+  <section class="hero teaser">
+    <div class="container is-max-desktop">
+      <div class="hero-body">
+        <a class="pv-zoom" href="static/images/trajectories.webp">
+          <img src="static/images/trajectories.webp" width="2016" height="590"
+               alt="Estimated trajectories of the naive 1-bit baseline, PokeVIO, and the real-valued version against ground truth on five sequences: EuRoC MH_02, TUM-VI room6, Oxford Spires Blenheim Palace 02, UZH-FPV Outdoor forward 3, and TartanAir ME002.">
+        </a>
+        <h2 class="subtitle has-text-centered">
+          Trajectories on EuRoC, TUM-VI, Oxford Spires, UZH-FPV, and TartanAir. The naive 1-bit baseline drifts severely and even fails on MH_02, whereas PokeVIO stays close to the ground truth with a 1-bit visual front-end. Gray points show the sparse map of the real-valued method.
+        </h2>
+
+        <div class="pv-stats" role="list" aria-label="Headline results">
+          <div class="pv-stat" role="listitem">
+            <div class="pv-stat-label">Frame rate</div>
+            <div class="pv-stat-value">16&nbsp;Hz</div>
+            <div class="pv-stat-note">real time on an NVIDIA Jetson AGX Orin</div>
+          </div>
+          <div class="pv-stat" role="listitem">
+            <div class="pv-stat-label">Speed</div>
+            <div class="pv-stat-value">4.0&times; faster</div>
+            <div class="pv-stat-note">than its real-valued counterpart: 251.9 &rarr; 62.4&nbsp;ms per frame</div>
+          </div>
+          <div class="pv-stat" role="listitem">
+            <div class="pv-stat-label">Energy per frame</div>
+            <div class="pv-stat-value">4.5&times; lower</div>
+            <div class="pv-stat-note">10.40 &rarr; 2.33&nbsp;J</div>
+          </div>
+          <div class="pv-stat" role="listitem">
+            <div class="pv-stat-label">Visual network storage</div>
+            <div class="pv-stat-value">84% smaller</div>
+            <div class="pv-stat-note">3.38&nbsp;M &rarr; 0.54&nbsp;M equivalent parameters</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================== Abstract ============================== -->
+  <section class="section hero is-light" id="abstract">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Learning-based visual-inertial odometry (VIO) achieves high accuracy, but its neural visual front-end is costly for resource-constrained platforms. Binary neural networks can reduce this cost with 1-bit weights, activations, and bitwise operations. However, naive binarization loses visual information and leaves the match confidences poorly adjusted to the inertial constraints, causing scale drift. We first build a fully differentiable patch-based VIO that couples learned visual and inertial front-ends through a visual-inertial bundle adjustment (BA). On top of it, we propose PokeVIO, the first monocular VIO framework with a 1-bit visual front-end. A hierarchical binary residual block preserves visual information through learnable real-valued bypasses at the convolution and block levels. A confidence calibration head uses visual and inertial cues to rescale the weight of all visual matches before each BA update. PokeVIO is trained in two stages with a training-only real-valued teacher. PokeVIO achieves accuracy comparable to real-valued learning-based VIO methods at 16&nbsp;Hz on an NVIDIA Jetson Orin, 4.0&times; faster than its real-valued counterpart with 4.5&times; lower energy per frame.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================== Motivation ============================== -->
+  <section class="section" id="motivation">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Why Naive Binarization Breaks VIO</h2>
+      <div class="content pv-lead">
+        <p>
+          The visual front-end holds about 87% of the trainable parameters and more than 99% of the computation of our real-valued VIO, so it is the part worth binarizing. Doing so naively causes <strong>two separate problems</strong>.
+        </p>
+      </div>
+
+      <div class="columns is-variable is-5">
+        <div class="column">
+          <article class="pv-card">
+            <p class="pv-eyebrow">Problem 1</p>
+            <h3 class="title is-5">Weakened visual constraints cause scale drift</h3>
+            <a class="pv-zoom" href="static/images/motivation_balance.webp">
+              <img loading="lazy" src="static/images/motivation_balance.webp" width="1196" height="856"
+                   alt="(a) The real-valued differentiable patch-based VIO. (b) The visual branch holds 86.7% of the trainable parameters and 99.9% of the computation. (c) Per-window log-ratio of visual to inertial scale-constraint strength on EuRoC MH_02: median -3.82 for the naive 1-bit VIO and +1.73 for the real-valued VIO.">
+            </a>
+            <div class="content">
+              <p>
+                On EuRoC MH_02, the median log-ratio of visual to inertial scale-constraint strength, <i>r</i><sub>sc</sub>, is <strong>+1.73</strong> for the real-valued VIO but <strong>&minus;3.82</strong> for its naive 1-bit counterpart. The scale is then held mainly by the inertial constraints and drifts or even collapses.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="column">
+          <article class="pv-card">
+            <p class="pv-eyebrow">Problem 2</p>
+            <h3 class="title is-5">Binarization degrades the visual representation</h3>
+            <a class="pv-zoom" href="static/images/motivation_retention.webp">
+              <img loading="lazy" src="static/images/motivation_retention.webp" width="1202" height="1226"
+                   alt="Entropy maps over recurrent iterations 1, 6 and 12 for the real-valued front-end and the naive 1-bit front-end on a TartanAir frame. The real-valued maps show selective, stable low-entropy regions; the raw 1-bit maps are nearly uniform. Overlap of retained regions between iterations: 83, 67, 71 percent for real-valued versus 32, 39, 34 percent for naive 1-bit.">
+            </a>
+            <div class="content">
+              <p>
+                The image regions whose information the front-end retains become far less stable across recurrent iterations: their overlap is <strong>32&ndash;39%</strong> for the naive 1-bit front-end versus <strong>67&ndash;83%</strong> for the real-valued one.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================== Method ============================== -->
+  <section class="section hero is-light" id="method">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Method</h2>
+
+      <figure class="pv-figure pv-figure-wide">
+        <a class="pv-zoom" href="static/images/framework.webp">
+          <img loading="lazy" src="static/images/framework.webp" width="2006" height="675"
+               alt="Overview of PokeVIO. A 1-bit Patchifier backbone and a 1-bit update operator predict a flow revision and a confidence for each visual factor. A real-valued IMU front-end produces corrections and covariances for IMU preintegration. A calibration head rescales the visual confidences before the visual-inertial bundle adjustment, which outputs poses and patch coordinates.">
+        </a>
+        <figcaption>
+          <strong>Overview of PokeVIO.</strong> It keeps the pipeline of our real-valued differentiable VIO built on DPVO, with a learned IMU front-end and a visual-inertial BA, and changes two things: the visual front-end is 1-bit, and a calibration head adjusts the visual confidences before each BA update.
+        </figcaption>
+      </figure>
+
+      <!-- PokeHRB -->
+      <div class="columns is-vcentered is-variable is-6 pv-feature">
+        <div class="column is-5">
+          <a class="pv-zoom" href="static/images/pokehrb.webp">
+            <img loading="lazy" src="static/images/pokehrb.webp" width="1202" height="916"
+                 alt="Diagram and pseudocode of PokeHRB: two 1-bit convolutions, each followed by batch normalization, a LayerScale-weighted local bypass and RPReLU, plus a LayerScale-weighted block-level bypass from the block input to the block output.">
+          </a>
+        </div>
+        <div class="column">
+          <p class="pv-eyebrow">1 &middot; Representation</p>
+          <h3 class="title is-4">PokeHRB: Pocket Hierarchical Residual Block</h3>
+          <div class="content">
+            <p>
+              <strong>Learnable channel-wise scales</strong> on the local real-valued bypasses and a <strong>scaled block-level bypass</strong> preserve visual information, with no additional convolution layers.
+            </p>
+            <p class="pv-result">
+              1,152 extra parameters reduce the average ATE on TartanAir by <strong>48%</strong> (0.89 &rarr; 0.46&nbsp;m).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calibration head -->
+      <div class="columns is-vcentered is-variable is-6 pv-feature pv-feature-reverse">
+        <div class="column is-6">
+          <a class="pv-zoom" href="static/images/calib_head.webp">
+            <img loading="lazy" src="static/images/calib_head.webp" width="1394" height="507"
+                 alt="Confidence calibration head: 26-dimensional visual metadata and 17-dimensional inertial metadata of each visual factor are concatenated, embedded by a shared MLP, pooled by mean and standard deviation into a window-level feature, and mapped by a second MLP to a gain alpha that multiplies the raw visual confidence of every factor.">
+          </a>
+        </div>
+        <div class="column">
+          <p class="pv-eyebrow">2 &middot; Visual-inertial balance</p>
+          <h3 class="title is-4">Confidence Calibration Head</h3>
+          <div class="content">
+            <p>
+              A lightweight head predicts a <strong>single gain shared by all visual factors</strong> in a BA window from pooled visual and inertial cues, and rescales the weight of all visual matches before each BA update.
+            </p>
+            <p class="pv-result">
+              Without it, the 1-bit system fails on EuRoC MH_02. With it, the average error over the five test sequences is <strong>0.13&nbsp;m</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two-stage training -->
+      <div class="columns is-vcentered is-variable is-6 pv-feature">
+        <div class="column is-5">
+          <ol class="pv-stages">
+            <li>
+              <span class="pv-stage-tag">Stage 1</span>
+              <span class="pv-stage-title">Train the 1-bit visual front-end</span>
+              <span class="pv-stage-loss">&#8466;<sub>task</sub> + <i>&lambda;</i><sub>match</sub>&#8466;<sub>match</sub> + <i>&lambda;</i><sub>BA</sub>&#8466;<sub>BA</sub></span>
+            </li>
+            <li>
+              <span class="pv-stage-tag">Stage 2</span>
+              <span class="pv-stage-title">Train only the calibration head</span>
+              <span class="pv-stage-loss">&#8466;<sub>cal</sub></span>
+            </li>
+          </ol>
+        </div>
+        <div class="column">
+          <p class="pv-eyebrow">3 &middot; Training</p>
+          <h3 class="title is-4">Two-Stage Training with a Training-Only Teacher</h3>
+          <div class="content">
+            <p>
+              A real-valued DPVO teacher supervises the 1-bit front-end on its match locations and BA displacements, then the calibration head on the magnitude of its confidences.
+            </p>
+            <p class="pv-result">
+              The teacher is used only during training and adds <strong>no inference overhead</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================== Benchmarks ============================== -->
+  <section class="section" id="results">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Benchmark Results</h2>
+      <div class="content pv-lead">
+        <p>
+          We evaluate PokeVIO on four real-world visual-inertial datasets and its VO version on TartanAir, against traditional and learning-based methods as well as its own real-valued and naive 1-bit versions. The naive 1-bit version applies ReActNet binarization to the visual front-end. All numbers are the RMSE of the absolute trajectory error (ATE) in meters; lower is better.
+        </p>
+      </div>
+
+      <div class="tabs is-centered is-toggle is-toggle-rounded pv-tabs">
+        <ul role="tablist" aria-label="Benchmark dataset">
+          <li class="is-active"><a role="tab" id="tab-euroc" href="#panel-euroc" aria-controls="panel-euroc" aria-selected="true">EuRoC</a></li>
+          <li><a role="tab" id="tab-tumvi" href="#panel-tumvi" aria-controls="panel-tumvi" aria-selected="false">TUM-VI</a></li>
+          <li><a role="tab" id="tab-oxford" href="#panel-oxford" aria-controls="panel-oxford" aria-selected="false">Oxford Spires</a></li>
+          <li><a role="tab" id="tab-uzhfpv" href="#panel-uzhfpv" aria-controls="panel-uzhfpv" aria-selected="false">UZH-FPV</a></li>
+          <li><a role="tab" id="tab-tartanair" href="#panel-tartanair" aria-controls="panel-tartanair" aria-selected="false">TartanAir</a></li>
+        </ul>
+      </div>
+
+      <!-- EuRoC -->
+      <div class="pv-panel is-active" id="panel-euroc" role="tabpanel" aria-labelledby="tab-euroc">
+        <p class="pv-takeaway">
+          <strong>EuRoC (micro aerial vehicle).</strong> PokeVIO maintains stable tracking on all five test sequences, while the naive 1-bit version fails on MH_02. Its average error is lower than those of the widely used OKVIS, VINS-Mono, and OpenVINS, and 28%, 61%, and 80% lower than those of the real-valued DROID-VO, DBA-Fusion, and TartanVO.
+        </p>
+        <div class="table-container">
+          <table class="table is-narrow is-hoverable pv-table">
+            <thead>
+              <tr><th scope="col">Method</th><th scope="col" class="pv-sensor">Sensor</th><th scope="col">MH02</th><th scope="col">MH04</th><th scope="col">V101</th><th scope="col">V103</th><th scope="col">V202</th><th scope="col">Avg.</th></tr>
+            </thead>
+            <tbody>
+              <!-- gen:euroc -->
+              <tr class="pv-group"><th colspan="8" scope="colgroup">Traditional methods</th></tr>
+              <tr><th scope="row">SVO</th><td class="pv-sensor">M</td><td>0.12</td><td>0.43</td><td>0.07</td><td class="pv-fail" title="Tracking failure"><span aria-hidden="true">✗</span><span class="is-sr-only">failed</span></td><td>0.11</td><td class="pv-na" title="No average: a sequence failed"><span aria-hidden="true">—</span><span class="is-sr-only">not available</span></td></tr>
+              <tr><th scope="row">DSO</th><td class="pv-sensor">M</td><td>0.05</td><td>3.81</td><td>0.09</td><td>0.90</td><td>0.13</td><td>1.00</td></tr>
+              <tr><th scope="row">OKVIS</th><td class="pv-sensor">M+I</td><td>0.37</td><td>0.27</td><td>0.09</td><td>0.21</td><td>0.17</td><td>0.22</td></tr>
+              <tr><th scope="row">VINS-Mono</th><td class="pv-sensor">M+I</td><td>0.15</td><td>0.32</td><td>0.08</td><td>0.18</td><td>0.10</td><td>0.17</td></tr>
+              <tr><th scope="row">OpenVINS</th><td class="pv-sensor">M+I</td><td>0.24</td><td>0.31</td><td>0.08</td><td>0.06</td><td>0.07</td><td>0.15</td></tr>
+              <tr><th scope="row">VI-DSO</th><td class="pv-sensor">M+I</td><td>0.04</td><td>0.13</td><td>0.06</td><td>0.10</td><td>0.06</td><td>0.08</td></tr>
+              <tr><th scope="row">DM-VIO</th><td class="pv-sensor">M+I</td><td>0.04</td><td>0.10</td><td>0.05</td><td>0.07</td><td>0.05</td><td>0.06</td></tr>
+              <tr class="pv-group"><th colspan="8" scope="colgroup">Learning-based methods</th></tr>
+              <tr><th scope="row">TartanVO</th><td class="pv-sensor">M</td><td>0.33</td><td>1.15</td><td>0.45</td><td>0.62</td><td>0.75</td><td>0.66</td></tr>
+              <tr><th scope="row">DROID-VO</th><td class="pv-sensor">M</td><td>0.12</td><td>0.40</td><td>0.10</td><td>0.16</td><td>0.12</td><td>0.18</td></tr>
+              <tr><th scope="row">DPVO</th><td class="pv-sensor">M</td><td>0.06</td><td>0.14</td><td>0.05</td><td>0.09</td><td>0.05</td><td>0.08</td></tr>
+              <tr><th scope="row">DBA-Fusion</th><td class="pv-sensor">M+I</td><td>0.80</td><td>0.46</td><td>0.11</td><td>0.11</td><td>0.15</td><td>0.33</td></tr>
+              <tr><th scope="row">SelfVIO</th><td class="pv-sensor">M+I</td><td>0.15</td><td>0.16</td><td>0.08</td><td>0.10</td><td>0.08</td><td>0.11</td></tr>
+              <tr class="pv-ours"><th scope="row">Ours (real-valued)</th><td class="pv-sensor">M+I</td><td>0.08</td><td>0.14</td><td>0.04</td><td>0.06</td><td>0.05</td><td>0.07</td></tr>
+              <tr class="pv-ours"><th scope="row">Ours (naive 1-bit)</th><td class="pv-sensor">M+I</td><td class="pv-fail" title="Tracking failure"><span aria-hidden="true">✗</span><span class="is-sr-only">failed</span></td><td>0.29</td><td>0.07</td><td>0.13</td><td>0.12</td><td class="pv-na" title="No average: a sequence failed"><span aria-hidden="true">—</span><span class="is-sr-only">not available</span></td></tr>
+              <tr class="pv-ours"><th scope="row">PokeVIO (1-bit, noisy labels)</th><td class="pv-sensor">M+I</td><td>0.07</td><td>0.49</td><td>0.10</td><td>0.09</td><td>0.09</td><td>0.17</td></tr>
+              <tr class="pv-ours pv-pokevio"><th scope="row">PokeVIO (1-bit)</th><td class="pv-sensor">M+I</td><td>0.24</td><td>0.19</td><td>0.06</td><td>0.09</td><td>0.09</td><td>0.13</td></tr>
+              <!-- /gen:euroc -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TUM-VI -->
+      <div class="pv-panel" id="panel-tumvi" role="tabpanel" aria-labelledby="tab-tumvi">
+        <p class="pv-takeaway">
+          <strong>TUM-VI (handheld, long trajectories).</strong> PokeVIO completes all eight sequences and reduces the average error of the naive 1-bit version by 44%. Its average error is 14% lower than that of our real-valued version, 52% lower than that of DPVO, and close to that of VINS-Mono.
+        </p>
+        <div class="table-container">
+          <table class="table is-narrow is-hoverable pv-table">
+            <thead>
+              <tr><th scope="col">Method</th><th scope="col" class="pv-sensor">Sensor</th><th scope="col"><abbr title="corridor">corr.</abbr>2</th><th scope="col"><abbr title="corridor">corr.</abbr>4</th><th scope="col"><abbr title="magistrale">mag.</abbr>2</th><th scope="col"><abbr title="magistrale">mag.</abbr>4</th><th scope="col"><abbr title="magistrale">mag.</abbr>6</th><th scope="col">room2</th><th scope="col">room4</th><th scope="col">room6</th><th scope="col">Avg.</th></tr>
+            </thead>
+            <tbody>
+              <!-- gen:tumvi -->
+              <tr class="pv-group"><th colspan="11" scope="colgroup">Traditional methods</th></tr>
+              <tr><th scope="row">ROVIO</th><td class="pv-sensor">S+I</td><td>0.75</td><td>0.13</td><td>13.43</td><td>39.73</td><td class="pv-fail" title="Tracking failure"><span aria-hidden="true">✗</span><span class="is-sr-only">failed</span></td><td>0.33</td><td>0.09</td><td>0.05</td><td class="pv-na" title="No average: a sequence failed"><span aria-hidden="true">—</span><span class="is-sr-only">not available</span></td></tr>
+              <tr><th scope="row">VINS-Mono</th><td class="pv-sensor">M+I</td><td>0.95</td><td>0.25</td><td>3.11</td><td>5.12</td><td>2.29</td><td>0.07</td><td>0.04</td><td>0.08</td><td>1.49</td></tr>
+              <tr><th scope="row">OKVIS</th><td class="pv-sensor">S+I</td><td>0.47</td><td>0.26</td><td>2.73</td><td>0.77</td><td>3.91</td><td>0.11</td><td>0.03</td><td>0.04</td><td>1.04</td></tr>
+              <tr><th scope="row">DM-VIO</th><td class="pv-sensor">M+I</td><td>0.47</td><td>0.13</td><td>2.24</td><td>1.02</td><td>1.19</td><td>0.13</td><td>0.04</td><td>0.02</td><td>0.66</td></tr>
+              <tr class="pv-group"><th colspan="11" scope="colgroup">Learning-based methods</th></tr>
+              <tr><th scope="row">DPVO</th><td class="pv-sensor">M</td><td>9.31</td><td>2.98</td><td>3.72</td><td>5.35</td><td>4.37</td><td>0.63</td><td>0.28</td><td>0.14</td><td>3.35</td></tr>
+              <tr class="pv-ours"><th scope="row">Ours (real-valued)</th><td class="pv-sensor">M+I</td><td>0.66</td><td>1.76</td><td>7.27</td><td>2.05</td><td>2.89</td><td>0.21</td><td>0.05</td><td>0.04</td><td>1.87</td></tr>
+              <tr class="pv-ours"><th scope="row">Ours (naive 1-bit)</th><td class="pv-sensor">M+I</td><td>1.16</td><td>1.60</td><td>5.83</td><td>6.90</td><td>6.61</td><td>0.27</td><td>0.05</td><td>0.56</td><td>2.87</td></tr>
+              <tr class="pv-ours"><th scope="row">PokeVIO (1-bit, noisy labels)</th><td class="pv-sensor">M+I</td><td>0.58</td><td>2.29</td><td>3.30</td><td>2.89</td><td>4.07</td><td>0.12</td><td>0.09</td><td>0.10</td><td>1.68</td></tr>
+              <tr class="pv-ours pv-pokevio"><th scope="row">PokeVIO (1-bit)</th><td class="pv-sensor">M+I</td><td>0.38</td><td>1.85</td><td>6.73</td><td>0.36</td><td>3.26</td><td>0.10</td><td>0.06</td><td>0.07</td><td>1.60</td></tr>
+              <!-- /gen:tumvi -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Oxford Spires -->
+      <div class="pv-panel" id="panel-oxford" role="tabpanel" aria-labelledby="tab-oxford">
+        <p class="pv-takeaway">
+          <strong>Oxford Spires (large-scale indoor and outdoor).</strong> The naive 1-bit version has an average error of 12.31&nbsp;m, 3.7 times that of the real-valued version. PokeVIO has lower errors than the naive 1-bit version on all six sequences and a 40% lower average error; binarization adds 55% less error than in the naive 1-bit version.
+        </p>
+        <div class="table-container">
+          <table class="table is-narrow is-hoverable pv-table">
+            <thead>
+              <tr><th scope="col">Method</th><th scope="col" class="pv-sensor">Sensor</th><th scope="col">Keble<br>College 05</th><th scope="col">Observatory<br>Quarter 01</th><th scope="col">Blenheim<br>Palace 02</th><th scope="col">Christ<br>Church 03</th><th scope="col">Christ<br>Church 05</th><th scope="col">Bodleian<br>Library 02</th><th scope="col">Avg.</th></tr>
+            </thead>
+            <tbody>
+              <!-- gen:oxford -->
+              <tr class="pv-group"><th colspan="9" scope="colgroup">Traditional methods</th></tr>
+              <tr><th scope="row">VINS-Mono</th><td class="pv-sensor">M+I</td><td>3.99</td><td>1.97</td><td>2.02</td><td>0.67</td><td>3.73</td><td>6.74</td><td>3.19</td></tr>
+              <tr><th scope="row">ORB-SLAM3</th><td class="pv-sensor">M+I</td><td>1.74</td><td>1.83</td><td>1.16</td><td>0.22</td><td>2.81</td><td>9.20</td><td>2.83</td></tr>
+              <tr class="pv-group"><th colspan="9" scope="colgroup">Learning-based methods</th></tr>
+              <tr><th scope="row">DPVO</th><td class="pv-sensor">M</td><td>6.12</td><td>0.81</td><td>3.47</td><td>0.38</td><td>7.23</td><td>5.30</td><td>3.88</td></tr>
+              <tr class="pv-ours"><th scope="row">Ours (real-valued)</th><td class="pv-sensor">M+I</td><td>3.35</td><td>6.34</td><td>2.36</td><td>0.42</td><td>2.13</td><td>5.65</td><td>3.37</td></tr>
+              <tr class="pv-ours"><th scope="row">Ours (naive 1-bit)</th><td class="pv-sensor">M+I</td><td>3.52</td><td>13.11</td><td>26.35</td><td>0.74</td><td>1.67</td><td>28.51</td><td>12.31</td></tr>
+              <tr class="pv-ours"><th scope="row">PokeVIO (1-bit, noisy labels)</th><td class="pv-sensor">M+I</td><td>2.83</td><td>10.68</td><td>9.78</td><td>0.85</td><td>1.58</td><td>21.11</td><td>7.81</td></tr>
+              <tr class="pv-ours pv-pokevio"><th scope="row">PokeVIO (1-bit)</th><td class="pv-sensor">M+I</td><td>2.73</td><td>10.92</td><td>8.64</td><td>0.61</td><td>1.57</td><td>19.63</td><td>7.35</td></tr>
+              <!-- /gen:oxford -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- UZH-FPV -->
+      <div class="pv-panel" id="panel-uzhfpv" role="tabpanel" aria-labelledby="tab-uzhfpv">
+        <p class="pv-takeaway">
+          <strong>UZH-FPV (aggressive drone racing).</strong> The traditional VIO methods DM-VIO, ORB-SLAM3, and VINS-Fusion fail on 9, 7, and 4 of the 10 sequences. PokeVIO completes all ten, and its average error of 1.26&nbsp;m is 9% lower than that of the real-valued DPVO and 11% lower than that of the naive 1-bit version.
+        </p>
+        <div class="table-container">
+          <table class="table is-narrow is-hoverable pv-table">
+            <thead>
+              <tr>
+                <th scope="col" rowspan="2">Method</th><th scope="col" rowspan="2" class="pv-sensor">Sensor</th>
+                <th scope="colgroup" colspan="3" class="pv-colgroup">Indoor forward</th>
+                <th scope="colgroup" colspan="3" class="pv-colgroup">Indoor 45&deg;</th>
+                <th scope="colgroup" colspan="3" class="pv-colgroup">Outdoor forward</th>
+                <th scope="colgroup" colspan="1" class="pv-colgroup">Outdoor 45&deg;</th>
+                <th scope="col" rowspan="2">Avg.</th>
+              </tr>
+              <tr><th scope="col">3</th><th scope="col">6</th><th scope="col">7</th><th scope="col">2</th><th scope="col">9</th><th scope="col">14</th><th scope="col">1</th><th scope="col">3</th><th scope="col">5</th><th scope="col">1</th></tr>
+            </thead>
+            <tbody>
+              <!-- gen:uzhfpv -->
+              <tr class="pv-group"><th colspan="13" scope="colgroup">Traditional methods</th></tr>
+              <tr><th scope="row">DM-VIO</th><td class="pv-sensor">M+I</td><td>1.47</td><td class="pv-fail" title="Tracking failure"><span aria-hidden="true">✗</span><span class="is-sr-only">failed</span></td><td class="pv-fail" title="Tracking failure"><span aria-hidden="true">✗</span><span class="is-sr-only">failed</span></td><td class="pv-fail" title="Tracking failure"><span aria-hidden="true">✗</span><span class="is-sr-only">failed</span></td><td class="pv-fail" title="Tracking failure"><span aria-hidden="true">✗</span><span class="is-sr-only">failed</span></td><td class="pv-fail" title="Tracking failure"><span aria-hidden="true">✗</span><span class="is-sr-only">failed</span></td><td class="pv-fail" title="Tracking failure"><span aria-hidden="true">✗</span><span class="is-sr-only">failed</span></td><td class="pv-fail" title="Tracking failure"><span aria-hidden="true">✗</span><span class="is-sr-only">failed</span></td><td class="pv-fail" title="Tracking failure"><span aria-hidden="true">✗</span><span class="is-sr-only">failed</span></td><td class="pv-fail" title="Tracking failure"><span aria-hidden="true">✗</span><span class="is-sr-only">failed</span></td><td class="pv-na" title="No average: a sequence failed"><span aria-hidden="true">—</span><span class="is-sr-only">not available</span></td></tr>
+              <tr><th scope="row">ORB-SLAM3</th><td class="pv-sensor">M+I</td><td class="pv-fail" title="Tracking failure"><span aria-hidden="true">✗</span><span class="is-sr-only">failed</span></td><td>0.39</td><td>0.24</td><td class="pv-fail" title="Tracking failure"><span aria-hidden="true">✗</span><span class="is-sr-only">failed</span></td><td class="pv-fail" title="Tracking failure"><span aria-hidden="true">✗</span><span class="is-sr-only">failed</span></td><td class="pv-fail" title="Tracking failure"><span aria-hidden="true">✗</span><span class="is-sr-only">failed</span></td><td class="pv-fail" title="Tracking failure"><span aria-hidden="true">✗</span><span class="is-sr-only">failed</span></td><td class="pv-fail" title="Tracking failure"><span aria-hidden="true">✗</span><span class="is-sr-only">failed</span></td><td>1.06</td><td class="pv-fail" title="Tracking failure"><span aria-hidden="true">✗</span><span class="is-sr-only">failed</span></td><td class="pv-na" title="No average: a sequence failed"><span aria-hidden="true">—</span><span class="is-sr-only">not available</span></td></tr>
+              <tr><th scope="row">VINS-Fusion</th><td class="pv-sensor">M+I</td><td>0.68</td><td class="pv-fail" title="Tracking failure"><span aria-hidden="true">✗</span><span class="is-sr-only">failed</span></td><td>0.59</td><td>17.0</td><td class="pv-fail" title="Tracking failure"><span aria-hidden="true">✗</span><span class="is-sr-only">failed</span></td><td>0.44</td><td>2.43</td><td>1.34</td><td class="pv-fail" title="Tracking failure"><span aria-hidden="true">✗</span><span class="is-sr-only">failed</span></td><td class="pv-fail" title="Tracking failure"><span aria-hidden="true">✗</span><span class="is-sr-only">failed</span></td><td class="pv-na" title="No average: a sequence failed"><span aria-hidden="true">—</span><span class="is-sr-only">not available</span></td></tr>
+              <tr class="pv-group"><th colspan="13" scope="colgroup">Learning-based methods</th></tr>
+              <tr><th scope="row">DROID-VO</th><td class="pv-sensor">M</td><td>1.55</td><td>1.32</td><td>5.11</td><td>1.09</td><td>0.90</td><td>5.27</td><td>3.23</td><td>8.47</td><td>2.28</td><td>1.91</td><td>3.11</td></tr>
+              <tr><th scope="row">DROID-SLAM*</th><td class="pv-sensor">M</td><td>0.79</td><td>0.43</td><td>5.11</td><td>0.06</td><td>0.15</td><td>5.26</td><td>4.29</td><td>8.35</td><td>2.34</td><td>1.91</td><td>2.87</td></tr>
+              <tr><th scope="row">DPVO</th><td class="pv-sensor">M</td><td>0.40</td><td>0.41</td><td>0.63</td><td>1.06</td><td>0.81</td><td>2.79</td><td>1.04</td><td>3.94</td><td>0.99</td><td>1.69</td><td>1.38</td></tr>
+              <tr class="pv-ours"><th scope="row">Ours (real-valued)</th><td class="pv-sensor">M+I</td><td>0.69</td><td>1.01</td><td>0.29</td><td>1.38</td><td>0.99</td><td>1.39</td><td>1.19</td><td>2.48</td><td>0.28</td><td>0.52</td><td>1.02</td></tr>
+              <tr class="pv-ours"><th scope="row">Ours (naive 1-bit)</th><td class="pv-sensor">M+I</td><td>0.81</td><td>2.16</td><td>0.43</td><td>1.28</td><td>0.63</td><td>2.23</td><td>1.99</td><td>3.56</td><td>0.50</td><td>0.54</td><td>1.41</td></tr>
+              <tr class="pv-ours"><th scope="row">PokeVIO (1-bit, noisy labels)</th><td class="pv-sensor">M+I</td><td>3.96</td><td>2.65</td><td>0.60</td><td>1.05</td><td>0.64</td><td>1.41</td><td>1.01</td><td>2.23</td><td>2.21</td><td>0.63</td><td>1.64</td></tr>
+              <tr class="pv-ours pv-pokevio"><th scope="row">PokeVIO (1-bit)</th><td class="pv-sensor">M+I</td><td>0.78</td><td>0.88</td><td>0.36</td><td>1.33</td><td>0.63</td><td>2.14</td><td>1.91</td><td>3.40</td><td>0.59</td><td>0.55</td><td>1.26</td></tr>
+              <!-- /gen:uzhfpv -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TartanAir -->
+      <div class="pv-panel" id="panel-tartanair" role="tabpanel" aria-labelledby="tab-tartanair">
+        <p class="pv-takeaway">
+          <strong>TartanAir (monocular VO, ECCV 2020 SLAM competition test split).</strong> The monocular track provides only images, so we evaluate the VO version. PokeVIO achieves lower errors than the naive 1-bit version on all 16 sequences and reduces the average error by 56%. Despite its 1-bit visual front-end, it also reduces the average error by 33% compared with DROID-VO.
+        </p>
+        <div class="table-container">
+          <table class="table is-narrow is-hoverable pv-table pv-table-dense">
+            <thead>
+              <tr>
+                <th scope="col" rowspan="2">Method</th>
+                <th scope="colgroup" colspan="8" class="pv-colgroup">ME (easy)</th>
+                <th scope="colgroup" colspan="8" class="pv-colgroup">MH (hard)</th>
+                <th scope="col" rowspan="2">Avg.</th>
+              </tr>
+              <tr><th scope="col">000</th><th scope="col">001</th><th scope="col">002</th><th scope="col">003</th><th scope="col">004</th><th scope="col">005</th><th scope="col">006</th><th scope="col">007</th><th scope="col">000</th><th scope="col">001</th><th scope="col">002</th><th scope="col">003</th><th scope="col">004</th><th scope="col">005</th><th scope="col">006</th><th scope="col">007</th></tr>
+            </thead>
+            <tbody>
+              <!-- gen:tartanair -->
+              <tr class="pv-group"><th colspan="18" scope="colgroup">Traditional methods</th></tr>
+              <tr><th scope="row">ORB-SLAM3*</th><td>13.61</td><td>16.86</td><td>20.57</td><td>16.00</td><td>22.27</td><td>9.28</td><td>21.61</td><td>7.74</td><td>15.44</td><td>2.92</td><td>13.51</td><td>8.18</td><td>2.59</td><td>21.91</td><td>11.70</td><td>25.88</td><td>14.38</td></tr>
+              <tr><th scope="row">COLMAP*</th><td>15.20</td><td>5.58</td><td>10.86</td><td>3.93</td><td>2.62</td><td>14.78</td><td>7.00</td><td>18.47</td><td>12.26</td><td>13.45</td><td>13.45</td><td>20.95</td><td>24.97</td><td>16.79</td><td>7.01</td><td>7.97</td><td>12.21</td></tr>
+              <tr><th scope="row">DSO</th><td>9.65</td><td>3.84</td><td>12.20</td><td>8.17</td><td>9.27</td><td>2.94</td><td>8.15</td><td>5.43</td><td>9.92</td><td>0.35</td><td>7.96</td><td>3.46</td><td class="pv-fail" title="Tracking failure"><span aria-hidden="true">✗</span><span class="is-sr-only">failed</span></td><td>12.58</td><td>8.42</td><td>7.50</td><td class="pv-na" title="No average: a sequence failed"><span aria-hidden="true">—</span><span class="is-sr-only">not available</span></td></tr>
+              <tr class="pv-group"><th colspan="18" scope="colgroup">Learning-based methods</th></tr>
+              <tr><th scope="row">DROID-VO</th><td>0.22</td><td>0.15</td><td>0.24</td><td>1.27</td><td>1.04</td><td>0.14</td><td>1.32</td><td>0.77</td><td>0.32</td><td>0.13</td><td>0.08</td><td>0.09</td><td>1.52</td><td>0.69</td><td>0.39</td><td>0.97</td><td>0.58</td></tr>
+              <tr><th scope="row">DROID-SLAM*</th><td>0.17</td><td>0.06</td><td>0.36</td><td>0.87</td><td>1.14</td><td>0.13</td><td>1.13</td><td>0.06</td><td>0.08</td><td>0.05</td><td>0.04</td><td>0.02</td><td>0.01</td><td>0.68</td><td>0.30</td><td>0.07</td><td>0.33</td></tr>
+              <tr><th scope="row">DPVO</th><td>0.16</td><td>0.11</td><td>0.11</td><td>0.66</td><td>0.31</td><td>0.14</td><td>0.30</td><td>0.13</td><td>0.21</td><td>0.04</td><td>0.04</td><td>0.08</td><td>0.58</td><td>0.17</td><td>0.11</td><td>0.15</td><td>0.21</td></tr>
+              <tr class="pv-ours"><th scope="row">Ours (naive 1-bit)</th><td>0.53</td><td>0.52</td><td>1.97</td><td>1.31</td><td>0.60</td><td>0.27</td><td>0.89</td><td>0.33</td><td>2.83</td><td>0.27</td><td>0.15</td><td>0.31</td><td>2.09</td><td>1.50</td><td>0.24</td><td>0.42</td><td>0.89</td></tr>
+              <tr class="pv-ours pv-pokevio"><th scope="row">PokeVIO (1-bit)</th><td>0.20</td><td>0.15</td><td>0.23</td><td>0.59</td><td>0.57</td><td>0.19</td><td>0.36</td><td>0.09</td><td>1.46</td><td>0.08</td><td>0.07</td><td>0.15</td><td>0.74</td><td>0.98</td><td>0.12</td><td>0.29</td><td>0.39</td></tr>
+              <!-- /gen:tartanair -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p class="pv-table-notes">
+        Results are reported as the median of five runs. VIO methods use SE(3) alignment and VO methods use Sim(3) alignment.
+        <strong>S / M / I</strong>: stereo camera, monocular camera, IMU.
+        <span class="pv-fail" aria-hidden="true">&#10007;</span>: failure; &mdash;: no average because a sequence failed.
+        <strong>*</strong>: uses global optimization or loop closure.
+        <strong>Noisy labels</strong>: the IMU network and the calibration head are trained with labels generated from a pretrained real-valued DPVO and raw IMU measurements instead of the ground truth.
+      </p>
+    </div>
+  </section>
+
+
+  <!-- ============================== Analysis ============================== -->
+  <section class="section hero is-light" id="analysis">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">What Each Component Fixes</h2>
+
+      <div class="columns is-vcentered is-variable is-6 pv-feature">
+        <div class="column is-6">
+          <a class="pv-zoom" href="static/images/rsc_balance.webp">
+            <img loading="lazy" src="static/images/rsc_balance.webp" width="1398" height="556"
+                 alt="Per-window visual-to-inertial log ratio on EuRoC MH_02. Naive 1-bit: median -3.82. Real-valued: median +1.73. PokeVIO: median +1.91.">
+          </a>
+        </div>
+        <div class="column">
+          <h3 class="title is-4">Calibration restores the visual-inertial balance</h3>
+          <div class="content">
+            <p>
+              On EuRoC MH_02, the median <i>r</i><sub>sc</sub> is &minus;3.82 for the naive 1-bit version and <strong>+1.91</strong> for PokeVIO, close to the real-valued version (+1.73).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="columns is-vcentered is-variable is-6 pv-feature pv-feature-reverse">
+        <div class="column is-6">
+          <a class="pv-zoom" href="static/images/uncertainty.webp">
+            <img loading="lazy" src="static/images/uncertainty.webp" width="1200" height="781"
+                 alt="Position standard deviation of the newest keyframe in BA on EuRoC MH_02 over time. Without confidence calibration it is far higher than for PokeVIO and the real-valued version, which stay close to each other. Inertial factors reduce the standard deviation by a median of 35% for the real-valued version and 32% for PokeVIO.">
+          </a>
+        </div>
+        <div class="column">
+          <h3 class="title is-4">Bundle adjustment stays well constrained</h3>
+          <div class="content">
+            <p>
+              Without the calibration head, the median position standard deviation of the newest keyframe reaches 0.87&nbsp;m, <strong>39 times</strong> that of PokeVIO (0.022&nbsp;m), which stays close to the real-valued version (0.021&nbsp;m).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="columns is-vcentered is-variable is-6 pv-feature">
+        <div class="column is-5">
+          <a class="pv-zoom" href="static/images/retention.webp">
+            <img loading="lazy" src="static/images/retention.webp" width="1201" height="1263"
+                 alt="Min-max normalized entropy maps of FP32, naive 1-bit, and PokeVIO at recurrent iterations 1, 6, and 12 on a TartanAir frame. The spatial standard deviation of the entropy of PokeVIO is 2.4, 2.2 and 1.9 times that of the naive 1-bit model.">
+          </a>
+        </div>
+        <div class="column">
+          <h3 class="title is-4">More stable information retention</h3>
+          <div class="content">
+            <p>
+              PokeVIO raises the overlap of information-retention regions between recurrent iterations 1 and 6 from 32.0% to <strong>49.3%</strong>, and its entropy maps correlate more strongly with the real-valued ones (Pearson 0.38&ndash;0.53 versus 0.18&ndash;0.25).
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================== Efficiency ============================== -->
+  <section class="section" id="efficiency">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Real-Time on an Embedded Platform</h2>
+      <div class="content pv-lead">
+        <p>
+          On an NVIDIA Jetson AGX Orin, PokeVIO reaches <strong>16.02&nbsp;Hz</strong> on EuRoC MH_02, while both real-valued pipelines stay below the 10&nbsp;Hz we define as real time. Compared with the optimized real-valued baseline, which shares all of PokeVIO's system optimizations, PokeVIO still reduces the median latency by 2.3&times; and the energy per frame by 2.8&times;.
+        </p>
+      </div>
+
+      <figure class="pv-chart" aria-labelledby="pv-chart-title">
+        <figcaption id="pv-chart-title" class="pv-chart-title">Jetson AGX Orin runtime and energy <span>EuRoC MH_02</span></figcaption>
+
+        <div class="pv-chart-grid">
+          <div class="pv-chart-panel">
+            <h4>Median latency <span>ms per frame, lower is better</span></h4>
+            <div class="pv-bars" role="list">
+              <div class="pv-bar-row" role="listitem" tabindex="0" data-name="Original FP32" data-value="251.9 ms per frame" data-detail="Unoptimized real-valued pipeline">
+                <span class="pv-bar-name">Original FP32</span>
+                <span class="pv-bar-track"><span class="pv-bar" style="--v:1"></span><span class="pv-bar-value">251.9</span></span>
+              </div>
+              <div class="pv-bar-row" role="listitem" tabindex="0" data-name="Optimized FP32" data-value="145.7 ms per frame" data-detail="Real-valued network with PokeVIO's system optimizations">
+                <span class="pv-bar-name">Optimized FP32</span>
+                <span class="pv-bar-track"><span class="pv-bar" style="--v:0.5784"></span><span class="pv-bar-value">145.7</span></span>
+              </div>
+              <div class="pv-bar-row is-focus" role="listitem" tabindex="0" data-name="PokeVIO" data-value="62.4 ms per frame" data-detail="4.0× lower than original FP32, 2.3× lower than optimized FP32">
+                <span class="pv-bar-name">PokeVIO</span>
+                <span class="pv-bar-track"><span class="pv-bar" style="--v:0.2477"></span><span class="pv-bar-value">62.4</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pv-chart-panel">
+            <h4>Frame rate <span>Hz, higher is better</span></h4>
+            <div class="pv-bars" role="list">
+              <div class="pv-bar-row" role="listitem" tabindex="0" data-name="Original FP32" data-value="3.97 Hz" data-detail="Below the 10 Hz real-time threshold">
+                <span class="pv-bar-name">Original FP32</span>
+                <span class="pv-bar-track"><span class="pv-bar" style="--v:0.2478"></span><span class="pv-bar-value">3.97</span></span>
+              </div>
+              <div class="pv-bar-row" role="listitem" tabindex="0" data-name="Optimized FP32" data-value="6.86 Hz" data-detail="Below the 10 Hz real-time threshold">
+                <span class="pv-bar-name">Optimized FP32</span>
+                <span class="pv-bar-track"><span class="pv-bar" style="--v:0.4282"></span><span class="pv-bar-value">6.86</span></span>
+              </div>
+              <div class="pv-bar-row is-focus" role="listitem" tabindex="0" data-name="PokeVIO" data-value="16.02 Hz" data-detail="Above the 10 Hz real-time threshold">
+                <span class="pv-bar-name">PokeVIO</span>
+                <span class="pv-bar-track"><span class="pv-bar" style="--v:1"></span><span class="pv-bar-value">16.02</span></span>
+              </div>
+              <div class="pv-threshold" style="--v:0.6242" aria-hidden="true"><span>10 Hz real time</span></div>
+            </div>
+          </div>
+
+          <div class="pv-chart-panel">
+            <h4>Energy <span>J per frame, lower is better</span></h4>
+            <div class="pv-bars" role="list">
+              <div class="pv-bar-row" role="listitem" tabindex="0" data-name="Original FP32" data-value="10.40 J per frame" data-detail="Unoptimized real-valued pipeline">
+                <span class="pv-bar-name">Original FP32</span>
+                <span class="pv-bar-track"><span class="pv-bar" style="--v:1"></span><span class="pv-bar-value">10.40</span></span>
+              </div>
+              <div class="pv-bar-row" role="listitem" tabindex="0" data-name="Optimized FP32" data-value="6.50 J per frame" data-detail="Real-valued network with PokeVIO's system optimizations">
+                <span class="pv-bar-name">Optimized FP32</span>
+                <span class="pv-bar-track"><span class="pv-bar" style="--v:0.625"></span><span class="pv-bar-value">6.50</span></span>
+              </div>
+              <div class="pv-bar-row is-focus" role="listitem" tabindex="0" data-name="PokeVIO" data-value="2.33 J per frame" data-detail="4.5× lower than original FP32, 2.8× lower than optimized FP32">
+                <span class="pv-bar-name">PokeVIO</span>
+                <span class="pv-bar-track"><span class="pv-bar" style="--v:0.224"></span><span class="pv-bar-value">2.33</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="pv-chart-note">
+          <strong>Original FP32</strong> is the unoptimized real-valued pipeline. <strong>Optimized FP32</strong> keeps the real-valued visual network but uses the same shared optimizations as PokeVIO: GPU-based IMU factors, compiled preintegration, CUDA Graphs, and asynchronous data transfers.
+        </p>
+
+        <details class="pv-table-view">
+          <summary>View as table</summary>
+          <div class="table-container">
+            <table class="table is-narrow pv-table pv-table-small">
+              <thead><tr><th scope="col">System</th><th scope="col">Latency (ms)</th><th scope="col">Rate (Hz)</th><th scope="col">Energy (J/frame)</th></tr></thead>
+              <tbody>
+                <!-- gen:jetson -->
+                <tr><th scope="row">Original FP32</th><td>251.9</td><td>3.97</td><td>10.40</td></tr>
+                <tr><th scope="row">Optimized FP32</th><td>145.7</td><td>6.86</td><td>6.50</td></tr>
+                <tr class="pv-pokevio"><th scope="row">PokeVIO</th><td>62.4</td><td>16.02</td><td>2.33</td></tr>
+                <!-- /gen:jetson -->
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </figure>
+    </div>
+  </section>
+
+
+  <!-- ============================== Real-world deployment ============================== -->
+  <section class="section hero is-light" id="deployment">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Real-World Deployment</h2>
+
+      <div class="columns is-variable is-4 pv-deploy">
+        <div class="column is-half">
+          <a class="pv-zoom" href="static/images/platform.webp">
+            <img loading="lazy" src="static/images/platform.webp" width="1851" height="1081"
+                 alt="Left: the hardware platform, an Intel RealSense D455 camera mounted on an NVIDIA Jetson AGX Orin. Right: trajectories of FP32, naive 1-bit, and PokeVIO on a self-collected outdoor sequence; the naive 1-bit trajectory drifts far away in its second half while PokeVIO stays close to FP32.">
+          </a>
+        </div>
+        <div class="column is-half">
+          <!-- Real-world video: silent and looping. index.js starts it when it scrolls into view and pauses it when it
+               leaves. Visitors who ask for reduced motion, or have scripts turned off, get the poster with a play button. -->
+          <div class="pv-media">
+            <video class="pv-autoplay" loop muted playsinline controls preload="none"
+                   poster="static/images/realworld_poster.webp" width="1280" height="720"
+                   aria-label="Video of the real-world experiment: the FP32 version, PokeVIO, and the naive 1-bit version process the same handheld sequence side by side, with camera views, estimated trajectories, sparse maps, and per-frame processing latency. FP32 runs at about 4 frames per second and PokeVIO at about 16. The naive 1-bit version fails, while FP32 and PokeVIO complete the loop.">
+              <source src="static/videos/realworld.mp4" type="video/mp4">
+              <a href="static/videos/realworld.mp4">Download the real-world experiment video (MP4)</a>
+            </video>
+          </div>
+        </div>
+      </div>
+
+      <div class="content pv-lead">
+        <p>
+          We carry an Intel RealSense D455 and an NVIDIA Jetson AGX Orin along an outdoor loop. Adapted without ground truth, using noisy labels from only 5 minutes of data, PokeVIO runs at about 16 frames per second against about 4 for the FP32 version and stays close to its trajectory, while the naive 1-bit version loses tracking. In the video, each panel advances at that method's own processing speed.
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================== BibTeX ============================== -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <h2 class="title">
+        BibTeX
+        <button id="copyBibtex" class="button is-small is-dark is-pulled-right" type="button">Copy</button>
+      </h2>
+      <pre><code id="bibtexCitation">@misc{yin2026pokevio,
+  title={PokeVIO: 1-bit Deep Patch-based Fully Differentiable Visual-Inertial Odometry},
+  author={Kaijie Yin and Yuantai Zhang and Xingxing Zuo},
+  year={2026},
+  eprint={2612.12970},
+  archivePrefix={arXiv},
+  primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2612.12970}
+}</code></pre>
+    </div>
+  </section>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a> project page.
+            You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license noopener" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Figure lightbox -->
+<dialog class="pv-lightbox" id="pvLightbox" aria-label="Enlarged figure">
+  <button class="pv-lightbox-close" type="button" aria-label="Close enlarged figure">&times;</button>
+  <img alt="">
+</dialog>
+
+<!-- Chart tooltip -->
+<div class="pv-tooltip" id="pvTooltip" role="status" hidden></div>
+
+</body>
+</html>

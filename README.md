@@ -3,6 +3,8 @@
 Static project page for **PokeVIO: 1-bit Deep Patch-based Fully Differentiable Visual-Inertial Odometry**
 ([arXiv:2612.12970](https://arxiv.org/abs/2612.12970)).
 
+Site: https://kaijieyin.github.io/PokeVIO-page/
+
 Plain HTML, CSS, and JavaScript with no build step. Layout follows the
 [Academic Project Page Template](https://github.com/eliahuhorwitz/Academic-project-page-template).
 
@@ -24,7 +26,6 @@ All of these are in `index.html`:
 
 - **Code button**: currently a gray, inactive placeholder. The comment above it shows how to turn it into a link.
 - **Video button**: a commented-out block in the title section. Uncomment it and set the URL.
-- **Social preview**: once the site URL is known, make the `og:image` / `twitter:image` paths absolute and add `og:url`.
 
 ## Layout
 
